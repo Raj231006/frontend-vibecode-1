@@ -1,0 +1,127 @@
+:root {
+  /* ---- Color: "control room" palette — graphite base, dual instrument accents ---- */
+  --bg: #11141a;
+  --bg-elevated: #161a22;
+  --surface: #1c212b;
+  --surface-2: #232936;
+  --border: #2d3340;
+  --border-soft: #232936;
+  --text: #e9ebf1;
+  --text-dim: #9aa1b3;
+  --text-faint: #5f6678;
+  --accent: #ffb454;       /* amber — primary instrument glow */
+  --accent-contrast: #14110a;
+  --accent-2: #5fd4c4;     /* teal-cyan — secondary status light */
+  --accent-2-contrast: #0a1413;
+  --danger: #ff6b6b;
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --fs-eyebrow: 0.78rem;
+  --fs-body: 1rem;
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --fs-h2: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);
+  --fs-h1: clamp(2.4rem, 1.8rem + 3vw, 4.2rem);
+
+  /* ---- Spacing scale ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+  --sp-9: 112px;
+
+  /* ---- Shape: sharp, instrument-like, not pill-soft ---- */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* ---- Motion: per spec ---- */
+  --ease-out-micro: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-structural: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 180ms;
+  --dur-structural: 360ms;
+
+  --content-width: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+p { margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding-left: var(--sp-5);
+  padding-right: var(--sp-5);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
